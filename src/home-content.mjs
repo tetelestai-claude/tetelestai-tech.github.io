@@ -174,11 +174,13 @@ export const HOME = {
       },
     },
     // "{sites}" and "{apps}" are counted from the portfolio data, never typed by hand.
-    factsLabel: "Fatos",
+    // Order and wording revised on 2026-12-15: the credential of who builds comes first, and Exato Teor is introduced
+    // by what it is ("produto próprio"), so the strip no longer opens on notarial records.
+    factsLabel: "Credenciais",
     facts: [
-      { title: "Exato Teor no ar", text: "Produto próprio: transcrição de conversas de WhatsApp para ata notarial." },
       { title: "14 anos em banco", text: "Liderança técnica onde sigilo e auditoria são rotina." },
-      { title: "{sites} sites e {apps} apps", text: "Entregues a clientes e publicados na App Store." },
+      { title: "Produto próprio", text: "Exato Teor, no ar: transcrição de conversas de WhatsApp para ata notarial." },
+      { title: "{sites} sites e {apps} apps", text: "Sites de clientes no ar e apps publicados na App Store." },
       { title: "WhatsApp oficial", text: "Só pela API oficial, sem disparo em massa." },
     ],
     challenge: {
@@ -297,11 +299,11 @@ export const HOME = {
         foot: "Illustration of the flow, with no client data.",
       },
     },
-    factsLabel: "Facts",
+    factsLabel: "Credentials",
     facts: [
-      { title: "Exato Teor is live", text: "Our own product: transcription of WhatsApp conversations for notarial records." },
       { title: "14 years in banking", text: "Technical leadership where confidentiality and auditing are routine." },
-      { title: "{sites} websites and {apps} apps", text: "Delivered to clients and published on the App Store." },
+      { title: "Our own product", text: "Exato Teor, live: transcription of WhatsApp conversations for notarial records." },
+      { title: "{sites} websites and {apps} apps", text: "Client websites live and apps published on the App Store." },
       { title: "Official WhatsApp", text: "Only through the official API, with no mass messaging." },
     ],
     challenge: {

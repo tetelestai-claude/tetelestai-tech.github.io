@@ -73,7 +73,7 @@ export function HomePage({ locale }) {
 
       <section className="hm-facts" aria-label={home.factsLabel}>
         <div className="wrap">
-          <ul>
+          <ul data-reveal="">
             {home.facts.map(item => <li key={item.title}><b>{countFacts(item.title)}</b><span>{item.text}</span></li>)}
           </ul>
         </div>

@@ -395,3 +395,11 @@ Build app UI in `src/`. Preserve the verified localized-shell and strict-route b
 - Company profiles sent by Carlos on 2026-11-20: LinkedIn `https://www.linkedin.com/company/tetelestai-tech-solutions/` and the Google Business Profile (share link `https://share.google/fH6CklF9Pn8jV2Nrx`). Both were out of date; he approved new texts the same day (positioning of 2026-11-18, no price). Changing the profiles is his action.
 - LinkedIn stays out of the site and of `sameAs` ("Ainda não", 2026-11-20): the tests that forbid `linkedin` since decision F of 2026-11-18 are unchanged, and the company page can show Carlos as an employee. Revisit only when he says so. The Google profile share link is a short redirect and does not go into `sameAs` either.
 - No route, sitemap, Analytics or consent change.
+
+## Home credentials strip (2026-12-15)
+
+- Carlos asked on 2026-12-15 to review the block under the hero. The four facts stay (no invented numbers, clients or outcomes), in a new order: 14 years in banking, own product (Exato Teor), client websites and apps counted from the data, official WhatsApp. Exato Teor no longer opens the strip, for the same reason as the two-example record: the opening must not read as "only notarial records". Its title says what it is ("Produto próprio" / "Our own product") and the name moves to the text.
+- The third text says what the count is: "Sites de clientes no ar e apps publicados na App Store" / "Client websites live and apps published on the App Store". The count still comes from `CLIENT_PROJECTS` and `APPS`.
+- Visual: the strip is a white panel (`--hm-radius`, hairline border, soft shadow) that overlaps the navy opening by `--hm-facts-lap` (48 px, 36 px under 900 px), so it no longer merges with the paper of the next section. It enters with `data-reveal` on the list and each cell takes the paper background on fine-pointer hover; no bar, no lift, normal cursor. Two columns under 900 px, as before.
+- `aria-label` of the section: "Credenciais" / "Credentials". Sitemap `lastmod` of `/` and `/en/` is 2026-12-15. No route, structured data, `llms.txt`, Analytics or consent change.
+- Still open, waiting for Carlos: replacing "sites e apps" and "WhatsApp oficial" (repeated in Compromissos) with facts closer to the buyer, and a WhatsApp action after "Como funciona".
