@@ -174,12 +174,14 @@ export const HOME = {
       },
     },
     // "{sites}" and "{apps}" are counted from the portfolio data, never typed by hand.
-    factsLabel: "Fatos",
+    // Offer strip (Carlos chose "Caminho B" on 2026-12-15): what the buyer gets and what it costs to start.
+    // Same figures and terms as the price block and the FAQ below; change the three together.
+    factsLabel: "Resumo da oferta",
     facts: [
-      { title: "Exato Teor no ar", text: "Produto próprio: transcrição de conversas de WhatsApp para ata notarial." },
-      { title: "14 anos em banco", text: "Liderança técnica onde sigilo e auditoria são rotina." },
-      { title: "{sites} sites e {apps} apps", text: "Entregues a clientes e publicados na App Store." },
-      { title: "WhatsApp oficial", text: "Só pela API oficial, sem disparo em massa." },
+      { title: "Diagnóstico grátis", text: "De 30 a 45 minutos, por vídeo ou visita." },
+      { title: "Proposta em três opções", text: "Por escrito, em PDF, com o que entra, o preço e o prazo." },
+      { title: `A partir de R$${NB}2.500`, text: `De implantação, mais R$${NB}500 por mês.` },
+      { title: "Sem multa para sair", text: "Mínimo de 3 meses. Depois, 30 dias de aviso." },
     ],
     challenge: {
       eyebrow: "Para quem", title: "Qual é o seu desafio hoje?", lead: "O trabalho começa pelo que mais toma tempo da sua equipe.",
@@ -297,12 +299,12 @@ export const HOME = {
         foot: "Illustration of the flow, with no client data.",
       },
     },
-    factsLabel: "Facts",
+    factsLabel: "Offer summary",
     facts: [
-      { title: "Exato Teor is live", text: "Our own product: transcription of WhatsApp conversations for notarial records." },
-      { title: "14 years in banking", text: "Technical leadership where confidentiality and auditing are routine." },
-      { title: "{sites} websites and {apps} apps", text: "Delivered to clients and published on the App Store." },
-      { title: "Official WhatsApp", text: "Only through the official API, with no mass messaging." },
+      { title: "Free diagnosis", text: "30 to 45 minutes, by video or on-site visit." },
+      { title: "Proposal with three options", text: "In writing, as a PDF, with what is included, the price and the timeline." },
+      { title: `From R$${NB}2,500`, text: `In setup, plus R$${NB}500 per month.` },
+      { title: "No fee to leave", text: "Minimum of 3 months. After that, 30 days' notice." },
     ],
     challenge: {
       eyebrow: "Who it's for", title: "What is your challenge today?", lead: "The work starts with what takes your team the most time.",

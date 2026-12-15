@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { HOME, UI } from "../home-content.mjs";
-import { APPS, CLIENT_PROJECTS } from "../portfolio-content.mjs";
 import { PageShell, pathFor } from "../Layout.jsx";
 import { ContactAlt, WhatsAppLink } from "../ui.jsx";
 
@@ -11,7 +10,6 @@ const Check = () => (
 );
 
 // "{sites}" and "{apps}" are counted from the portfolio data (client websites and App Store apps), never typed by hand.
-const countFacts = text => text.replace("{sites}", CLIENT_PROJECTS.length).replace("{apps}", Object.keys(APPS).length);
 
 // The illustrated service record of the opening, with two examples (law firm first). The prerendered page carries the
 // first one; choosing the other swaps the texts and remounts the list, so the ticks ("tt-confere") draw again.
@@ -73,8 +71,8 @@ export function HomePage({ locale }) {
 
       <section className="hm-facts" aria-label={home.factsLabel}>
         <div className="wrap">
-          <ul>
-            {home.facts.map(item => <li key={item.title}><b>{countFacts(item.title)}</b><span>{item.text}</span></li>)}
+          <ul data-reveal="">
+            {home.facts.map(item => <li key={item.title}><b>{item.title}</b><span>{item.text}</span></li>)}
           </ul>
         </div>
       </section>

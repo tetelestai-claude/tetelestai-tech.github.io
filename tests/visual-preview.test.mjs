@@ -65,19 +65,23 @@ test('the homepage opens with one request: the free diagnosis through WhatsApp, 
   });
 });
 
-test('the homepage follows the approved prototype section by section, with facts counted from the data', async () => {
-  const { CLIENT_PROJECTS, APPS } = await import('../src/portfolio-content.mjs');
+test('the homepage follows the approved prototype section by section, with an offer strip that matches the price block', async () => {
   await withApp(({ render }) => {
     for (const path of ['/', '/en/']) {
       const html = render(path);
       const ids = [...html.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map(match => match[1]);
       assert.deepEqual(ids, ['home', 'desafio', 'como', 'preco', 'compromissos', 'quem-faz', 'duvidas'], `${path}: sections`);
-      // Four facts: "5 sites and 2 apps" comes from the portfolio data, never from typing.
+      // Offer strip (2026-12-15): four items, with the same entry price and exit rule as the price block below.
       const facts = html.match(/<section class="hm-facts"[\s\S]*?<\/section>/)[0];
       assert.equal((facts.match(/<li>/g) ?? []).length, 4);
-      const counted = `${CLIENT_PROJECTS.length} ${path === '/' ? 'sites e' : 'websites and'} ${Object.keys(APPS).length} apps`;
-      assert.ok(text(facts).includes(counted), `${path}: "${counted}"`);
-      assert.ok(!facts.includes('{sites}') && !facts.includes('{apps}'));
+      const flat = value => text(value).replace(/\u00a0/g, ' ');
+      const strip = flat(facts);
+      const price = flat(html.slice(html.indexOf('id="preco"'), html.indexOf('id="compromissos"')));
+      for (const figure of path === '/' ? ['R$ 2.500', 'R$ 500 por mês', '3 meses', '30 dias'] : ['R$ 2,500', 'R$ 500 per month', '3 months', '30 days']) {
+        assert.ok(strip.includes(figure), `${path}: strip has "${figure}"`);
+        assert.ok(price.includes(figure), `${path}: price block has "${figure}"`);
+      }
+      assert.doesNotMatch(strip, /sites e|websites and|Exato Teor/);
       // Two audience cards, three steps, four fronts, four commitments, two "who does it" cards, seven questions.
       assert.equal((html.match(/<article class="hm-card"/g) ?? []).length, 4, `${path}: audience and who-does-it cards`);
       assert.equal((html.match(/<li class="hm-step"/g) ?? []).length, 3);
@@ -212,8 +216,8 @@ test('the removed pages are static noindex redirect pages to the home of the sam
   }
   const sitemap = await read('public/sitemap.xml');
   for (const gone of ['carreira-internacional', 'capacitacao-em-ia', 'international-career', 'ai-training', 'experimento']) assert.ok(!sitemap.includes(gone), gone);
-  assert.match(sitemap, /<loc>https:\/\/tetelestai\.tech\/<\/loc><lastmod>2026-11-20<\/lastmod>/);
-  assert.match(sitemap, /<loc>https:\/\/tetelestai\.tech\/en\/<\/loc><lastmod>2026-11-20<\/lastmod>/);
+  assert.match(sitemap, /<loc>https:\/\/tetelestai\.tech\/<\/loc><lastmod>2026-12-15<\/lastmod>/);
+  assert.match(sitemap, /<loc>https:\/\/tetelestai\.tech\/en\/<\/loc><lastmod>2026-12-15<\/lastmod>/);
   const llms = await read('public/llms.txt');
   assert.doesNotMatch(llms, /Carlos|Viegas|Gabriela|Banco do Brasil|linkedin|carreira|career|international-career|capacitacao|ai-training|mentor|IA na Prática/i);
   for (const fact of ['Federal District', 'R$ 2,500', 'R$ 500', 'Provimento 205/2021', 'free diagnosis', '14 years of technical leadership in banking']) assert.ok(llms.includes(fact), fact);
