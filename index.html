@@ -3,6 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Opt in before the first render, even if the external stylesheet is still loading. -->
+    <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+    <script id="tt-page-transition">
+      window.addEventListener('pagereveal', function (event) {
+        if (!event.viewTransition) return;
+        return event.viewTransition.ready.catch(function (error) {
+          // A resized viewport or an already visible page invalidates the browser snapshot.
+          if (error.name !== 'InvalidStateError') throw error;
+          document.documentElement.classList.add('tt-vt-fallback');
+        });
+      });
+    </script>
     <meta name="theme-color" content="#000c19" />
     <!-- Motion kit: hide [data-reveal] only when the browser can reveal it; show everything after 3 s if the reveal script never ran. -->
     <script>if('IntersectionObserver' in window&&'animate' in document.documentElement){var d=document.documentElement;d.classList.add('js');setTimeout(function(){if(!window.__reveal)d.classList.remove('js')},3000)}</script>

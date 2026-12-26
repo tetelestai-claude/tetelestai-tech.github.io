@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
+import { runInNewContext } from 'node:vm';
 import { createServer } from 'vite';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -141,6 +142,49 @@ test('motion stays finite and calm: hover only on fine pointers, no new loop, re
   assert.match(css, /@media \(prefers-reduced-motion:reduce\)\{[\s\S]*animation:none!important;transition:none!important/);
   // No decorative bar beside cards (cards, steps, cases, facts, FAQ).
   assert.doesNotMatch(css, /(?:\.card|\.steps[^{]*|\.case|\.facts[^{]*|\.faq[^{]*|\.hm-[a-z]+)(?::hover)?::(?:before|after)\{[^}]*(?:width:[2-6]px;[^}]*height:(?:100%|auto)|border-left)/);
+});
+
+test('home segment links keep one continuous touch target when their label wraps', async () => {
+  const css = await read('src/site.css');
+  const rule = css.match(/\.hm-more\s*>\s*a\s*\{([^}]+)\}/)?.[1] ?? '';
+  assert.match(rule, /display:\s*(?:flex|grid|inline-block|block)\b/);
+  assert.match(rule, /min-height:\s*44px/);
+  await withApp(({ render }) => {
+    for (const path of ['/', '/en/']) {
+      assert.equal((render(path).match(/<p class="hm-more"><a href=/g) ?? []).length, 2);
+    }
+  });
+});
+
+test('page transitions opt in before the external CSS and respect reduced motion', async () => {
+  const html = await read('index.html');
+  const css = await read('src/site.css');
+  const head = html.slice(0, html.indexOf('</head>'));
+  assert.ok(/@media\s*\(prefers-reduced-motion:\s*no-preference\)\s*\{\s*@view-transition\s*\{\s*navigation:\s*auto/.test(head));
+  assert.ok(!css.includes('@view-transition'), 'late CSS must not re-enable navigation snapshots');
+  assert.match(css, /@media\s*\(prefers-reduced-motion:\s*no-preference\)\s*\{\s*\.tt-vt-fallback #main-content\{animation:tt-vt-fallback/);
+});
+
+test('a cancelled snapshot uses the fallback only for an invalid transition state', async () => {
+  const html = await read('index.html');
+  const script = html.match(/<script id="tt-page-transition">([\s\S]+?)<\/script>/)?.[1];
+  assert.ok(script, 'the handler must run in the head before pagereveal');
+  let reveal;
+  const classes = [];
+  runInNewContext(script, {
+    window: { addEventListener(name, fn) { if (name === 'pagereveal') reveal = fn; } },
+    document: { documentElement: { classList: { add: name => classes.push(name) } } },
+  });
+  assert.equal(typeof reveal, 'function');
+  await reveal({});
+  await reveal({ viewTransition: { ready: Promise.resolve() } });
+  assert.deepEqual(classes, []);
+  const interrupted = new DOMException('Transition was aborted because of invalid state. Page already revealed', 'InvalidStateError');
+  await reveal({ viewTransition: { ready: Promise.reject(interrupted) } });
+  assert.deepEqual(classes, ['tt-vt-fallback']);
+  const other = new Error('unrelated error');
+  await assert.rejects(reveal({ viewTransition: { ready: Promise.reject(other) } }), error => error === other);
+  assert.equal(classes.length, 1);
 });
 
 test('footer and header on every page: signature, no cyan ornament', async () => {
