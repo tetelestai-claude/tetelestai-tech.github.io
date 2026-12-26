@@ -20,8 +20,8 @@ export const EN_SERVICE_PAGES = {
     compare: {
       eyebrow: 'Website or landing page?', title: 'Choose by what your customers need to see',
       options: [
-        { badge: 'Multiple pages', title: 'Full website', items: ['One page per service', 'Gallery, about, FAQ and contact', 'Better odds of ranking for each service', 'Can grow with a blog, booking or other languages'], price: 'Quoted per project', cta: 'Get a website quote' },
-        { badge: 'One page', title: 'Landing page', items: ['One offer, one action', 'Live in up to 2 business days', 'Great to share on WhatsApp and Instagram', 'Can grow into a full website later'], price: 'R$ 297 + R$ 97/month', cta: 'See the landing page' },
+        { badge: 'Multiple pages', title: 'Full website', items: ['One page per service', 'Gallery, about, FAQ and contact', 'Better odds of ranking for each service', 'Can grow with a blog or other languages'], price: 'Quoted per project', cta: 'Get a website quote' },
+        { badge: 'One page', title: 'Landing page', items: ['One offer, one action', 'First version within 2 business days of payment and receipt of all materials', 'Great to share on WhatsApp and Instagram', 'Can grow into a full website later'], price: 'R$ 394 at signing. Then R$ 97/month.', cta: 'See the landing page' },
       ],
     },
     features: {
@@ -32,7 +32,7 @@ export const EN_SERVICE_PAGES = {
         { k: 'Mobile', title: 'Designed for small screens', text: 'Fast, easy to read and with large buttons. Your customers will see it on their phones.' },
         { k: 'Photos', title: 'Your work up front', text: 'A gallery of real photos and videos that shows results better than any copy.' },
         { k: 'Contact', title: 'WhatsApp with a ready message', text: 'Customers tap the button and the chat starts saying where they came from.' },
-        { k: 'Custom', title: 'Features set in the proposal', text: 'Forms, booking, integrations, other languages and even an iOS or Android app are added when they make sense for you.' },
+        { k: 'Custom', title: 'Features set in the proposal', text: 'Forms, integrations and other custom features require a technical assessment and a separate quote.' },
       ],
     },
     caseStudy: {
@@ -42,8 +42,8 @@ export const EN_SERVICE_PAGES = {
     how: { eyebrow: 'How it works', title: 'From first message to a live website' },
     faqTitle: { eyebrow: 'FAQ', title: 'Questions about website development' },
     faqs: [
-      { q: 'How much does a full website cost?', a: "It depends on the number of pages and features. You get the price in writing after a WhatsApp conversation, along with the timeline and what's included. To start simpler, a landing page costs R$ 297 upfront + R$ 97 a month." },
-      { q: 'How long does it take?', a: 'The timeline comes in the proposal and starts once you send texts and photos. A landing page is ready in up to 2 business days.' },
+      { q: 'How much does a full website cost?', a: "It depends on the number of pages and features. You get the price in writing after a WhatsApp conversation, along with the timeline and what's included. The offer of R$ 394 at signing and R$ 97 per month after the first month applies only to the landing page." },
+      { q: 'How long does it take?', a: 'The proposal sets the timeline for a full website. For a landing page, you receive the first version within 2 business days of payment confirmation and receipt of all materials. We only publish with your approval.' },
       { q: 'Will my website show up on Google and in AI assistants?', a: 'Every site ships optimized for SEO and GEO: titles, descriptions, structured data, a sitemap and clear copy that Google and assistants such as ChatGPT, Gemini and Perplexity can understand and cite. Rankings also depend on competition and content over time.' },
       { q: 'Do I need texts and photos ready?', a: "It helps to gather what you have. The proposal states what will be used, what's missing and who handles each part." },
       { q: 'Are domain, hosting and maintenance included?', a: 'For a full website, domain and hosting are billed separately. With the landing page, the R$ 97 monthly fee covers hosting, SSL, backups, one update a month, a monthly report and basic local SEO, and the .com.br domain is included for the first 12 months, registered in the client\'s name. Other changes after delivery are agreed as needed.' },
@@ -54,16 +54,16 @@ export const EN_SERVICE_PAGES = {
   landingPages: {
     path: '/en/landing-pages/',
     label: 'Landing page development',
-    metaTitle: 'Landing pages: R$ 297 + R$ 97/month | Tetelestai',
-    metaDescription: 'Tailored landing pages: offer, SEO and GEO, mobile version and WhatsApp button. R$ 297 upfront + R$ 97/month, live in up to 2 business days.',
-    eyebrow: 'Landing page · R$ 297 + R$ 97/month',
-    heading: 'Tailored landing pages: R$ 297 upfront + R$ 97/month, live in up to 2 business days',
-    intro: 'One page with everything customers need to know before messaging you: what you do, how it works and what it costs.',
+    metaTitle: 'Landing pages: R$ 394 at signing | Tetelestai',
+    metaDescription: 'A custom landing page with a WhatsApp button. R$ 394 at signing, including the first month. Then R$ 97 per month.',
+    eyebrow: 'Landing page · One page',
+    heading: 'A custom landing page for R$ 394 at signing',
+    intro: 'R$ 297 for the page and R$ 97 for the first month. Then R$ 97 per month. Get the first version within 2 business days of payment confirmation and receipt of all materials. We only publish with your approval.',
     ctaLabel: 'I want my landing page',
     secondaryLabel: 'See a live example',
-    waMessage: "Hi! I'd like the R$ 297 + R$ 97/month landing page.",
+    waMessage: "Hi! I'd like the landing page for R$ 394 at signing and R$ 97 per month from the second month.",
     price: '297.00',
-    facts: [['Price', 'R$ 297 on hiring + R$ 97/month from the first month'], ['Includes', '1 page, up to 5 sections'], ['Offer and copy', 'Tailored to your business'], ['SEO and GEO', 'Included'], ['Mobile + WhatsApp', 'Included'], ['Timeline', 'Up to 2 business days'], ['Monthly fee', 'Hosting, SSL, backups and 1 update/month'], ['.com.br domain', '12 months included, in your name']],
+    facts: [['Price', 'R$ 394 at signing. Then R$ 97/month.'], ['Includes', '1 page, up to 5 sections'], ['Offer and copy', 'Tailored to your business'], ['SEO and GEO', 'Included'], ['Mobile + WhatsApp', 'Included'], ['Timeline', 'First version within 2 business days of payment and receipt of all materials'], ['Monthly fee', 'Hosting, SSL, backups and 1 update/month'], ['.com.br domain', '12 months included, in your name']],
     audience: {
       eyebrow: "Who it's for", title: 'For businesses that sell through conversation',
       items: [
@@ -94,10 +94,10 @@ export const EN_SERVICE_PAGES = {
       { q: 'Do I need to run ads?', a: 'No. Share the link on WhatsApp, add it to your Instagram bio and post it anywhere. If you run ads, the page is ready for those visitors.' },
       { q: "What do the upfront payment and the monthly fee include?", a: 'One page with up to 5 sections, with an offer and copy written for your business, optimized for SEO and GEO, with a mobile version, a WhatsApp button and one round of revisions. After that, the R$ 97 monthly fee covers hosting, SSL, backups, one update a month, a monthly report and basic local SEO, and the .com.br domain is included for the first 12 months, registered in the client\'s name.' },
       { q: 'What is GEO?', a: 'Generative engine optimization: preparing the page so AI assistants such as ChatGPT, Gemini and Perplexity can understand and cite it, with clear facts, questions answered on the page and structured data. It works alongside SEO for Google.' },
-      { q: 'Are forms and integrations included?', a: 'That depends on the scope. If you need to collect data or connect another system, it goes into the proposal with an agreed price.' },
+      { q: 'Are forms and integrations included?', a: 'The button opens a WhatsApp conversation. Reply automation, forms and integrations require a technical assessment and a separate quote.' },
       { q: 'What should I send to get a proposal?', a: 'What you sell, to whom, where visitors come from, what they should do on the page and whether you already have a domain or hosting.' },
-      { q: 'How does payment work?', a: 'At signup you pay R$ 297 (site) + R$ 97 (first monthly fee) = R$ 394. After that, it is R$ 97 a month.' },
-      { q: 'Can I cancel the monthly fee whenever I want?', a: "Yes. There is no minimum term and no cancellation fee: just give 30 days' notice, and the page stays online until the end of the paid month. The site files belong to Tetelestai from the start; if you cancel, you can buy them for 6 monthly fees (R$ 582). The domain, already registered in the client's name, stays with you." },
+      { q: 'How does payment work?', a: 'At signing, R$ 297 for the page + R$ 97 for the first month = R$ 394. Then R$ 97 per month.' },
+      { q: 'Can I cancel the monthly fee whenever I want?', a: "Yes. There is no minimum term or cancellation fee. Give 30 days’ notice. Any monthly fee due during the notice period is payable in full. The page stays online until the end of the last paid month and the domain stays yours. Tetelestai owns the files from the outset. Within 60 days of the end of the contract, you can buy them for six monthly fees at the current rate, now R$ 582." },
     ],
     final: { title: 'Want your landing page?', text: 'Send a message telling us what you sell. The proposal comes with price and timeline.' },
   },

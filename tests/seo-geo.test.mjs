@@ -61,6 +61,11 @@ test("the commercial HTML pages identify the same organization and their own act
   const homeGraph = graphOf(await readPage("/"));
   assert.ok(!homeGraph.some(node => node["@type"] === "Offer") && !JSON.stringify(homeGraph).includes('"price"'), "the R$ 297 Offer stays on the landing page only");
   assert.ok(JSON.stringify(graphOf(await readPage("/criacao-de-landing-pages/"))).includes('"price":"297.00"'));
+  for (const path of ['/criacao-de-landing-pages/', '/en/landing-pages/']) {
+    const offer = graphOf(await readPage(path)).find(item => item['@type'] === 'Service').offers;
+    assert.equal(offer.price, '394.00');
+    assert.deepEqual(offer.priceSpecification.priceComponent.map(s => s.price), ['297.00', '97.00']);
+  }
 });
 
 test("sharing metadata remains specific to the page and the PT/EN content", async () => {
@@ -82,7 +87,7 @@ test("the homes carry the new positioning in title and description", async () =>
   const en = await readPage("/en/");
   assert.equal(decode(pt.match(/<title>(.*?)<\/title>/)[1]), "IA e automação para advocacia e cartórios do DF | Tetelestai");
   assert.equal(decode(en.match(/<title>(.*?)<\/title>/)[1]), "AI and automation for law firms and notary offices in Brasília | Tetelestai");
-  assert.equal(decode(meta(pt, "description")), "IA e automação para escritórios de advocacia e cartórios do DF: atendimento, agenda e documentos, com o dado dentro da conta do cliente.");
+  assert.equal(decode(meta(pt, "description")), "IA e automação para escritórios de advocacia e cartórios do DF. Atendimento inicial e acesso a listas de documentos pelo WhatsApp.");
   assert.match(decode(meta(en, "description")), /^AI and automation for law firms and notary offices in the Federal District/);
   for (const html of [pt, en]) assert.equal(meta(html, "og:image"), `${origin}/assets/tetelestai-share.png`);
 });

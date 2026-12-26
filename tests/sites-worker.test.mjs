@@ -425,8 +425,10 @@ test("publishes the confirmed service and contact content", async () => {
   assert.doesNotMatch(productionJavaScript, /People at the center\./);
 
   // The landing page offer and its written terms.
-  // The landing page price is fixed: never "a partir de" / "from". Since 09/11: R$ 297 upfront + R$ 97/month.
-  assert.match(productionJavaScript, /R\$\u00a0297 de entrada \+ R\$\u00a097\/mês/);
+  // The first monthly payment is due at signing, for a total of R$ 394.
+  assert.match(productionJavaScript, /R\$\s394 na assinatura/);
+  assert.match(productionJavaScript, /R\$\s297 \(site\) \+ R\$\s97 \(primeira mensalidade\) = R\$\s394/);
+  assert.match(productionJavaScript, /primeira versão em até 2 dias úteis após a confirmação do pagamento e o recebimento de todo o material/);
   assert.doesNotMatch(productionJavaScript, /R\$\u00a0697/);
   assert.doesNotMatch(productionJavaScript, /Landing pages? (?:a partir de|from) R\$/);
   assert.match(productionJavaScript, /Hospedagem, SSL, backup/);
