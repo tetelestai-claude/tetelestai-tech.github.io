@@ -44,12 +44,15 @@ button{font:inherit;color:inherit}
 .skip-link{position:absolute;left:16px;top:-80px;z-index:100;padding:10px 16px;border-radius:10px;background:var(--cyan);color:var(--navy);font-weight:650;text-decoration:none;transition:top .2s}
 .skip-link:focus{top:12px}
 
-/* Cross-document page transitions (supporting browsers only) */
-@view-transition{navigation:auto}
+/* The early opt-in lives in index.html. A discarded snapshot only animates the incoming content. */
 ::view-transition-old(root){animation:tt-vt-out .28s var(--ease) both}
 ::view-transition-new(root){animation:tt-vt-in .42s var(--ease) both}
 @keyframes tt-vt-out{to{opacity:0;transform:translateY(-8px)}}
 @keyframes tt-vt-in{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:no-preference){
+  .tt-vt-fallback #main-content{animation:tt-vt-fallback .18s var(--ease)}
+}
+@keyframes tt-vt-fallback{from{opacity:.88}}
 
 .wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--gutter)}
 
@@ -574,6 +577,7 @@ body:has(.analytics-consent) .wa-float{display:none}
 .hm-regra b{color:var(--ink)}
 .hm-card > p{margin-top:12px;font-size:1rem;color:var(--ink-muted)}
 .hm-card a{color:var(--petrol);font-weight:600}
+.hm-more > a{display:flex;align-items:center;width:fit-content;max-width:100%;min-height:44px}
 
 /* How it works: three steps, numbers in petrol */
 .hm-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:hm-s}
@@ -637,6 +641,8 @@ body:has(.analytics-consent) .wa-float{display:none}
   .hm-facts li:nth-child(odd){border-left:0}
   .hm-facts li:nth-child(-n+2){border-top:0}
   .hm-list{grid-template-columns:1fr}
+  /* Keep the focus outline clear of the floating WhatsApp button as a card scrolls past it. */
+  .hm-more > a{max-width:calc(100% - 38px - env(safe-area-inset-right,0px));text-wrap:balance}
 }
 @media (max-width:420px){
   .hm-ficha{padding:18px 16px 14px}
