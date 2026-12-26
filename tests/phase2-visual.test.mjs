@@ -165,17 +165,46 @@ test('page transitions opt in before the external CSS and respect reduced motion
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*no-preference\)\s*\{\s*\.tt-vt-fallback #main-content\{animation:tt-vt-fallback/);
 });
 
-test('a cancelled snapshot uses the fallback only for an invalid transition state', async () => {
+async function loadTransitionHandler(activeViewTransition) {
   const html = await read('index.html');
-  const script = html.match(/<script id="tt-page-transition">([\s\S]+?)<\/script>/)?.[1];
+  const head = html.slice(0, html.indexOf('</head>'));
+  const script = head.match(/<script id="tt-page-transition">([\s\S]+?)<\/script>/)?.[1];
   assert.ok(script, 'the handler must run in the head before pagereveal');
   let reveal;
   const classes = [];
   runInNewContext(script, {
     window: { addEventListener(name, fn) { if (name === 'pagereveal') reveal = fn; } },
-    document: { documentElement: { classList: { add: name => classes.push(name) } } },
+    document: { activeViewTransition, documentElement: { classList: { add: name => classes.push(name) } } },
   });
   assert.equal(typeof reveal, 'function');
+  return { reveal, classes };
+}
+
+test('an incoming snapshot can be cancelled before pagereveal exposes it', async () => {
+  let reject;
+  const promise = new Promise((_, fail) => { reject = fail; });
+  const { reveal, classes } = await loadTransitionHandler({ ready: promise });
+  reject(new DOMException('Page already revealed', 'InvalidStateError'));
+  await promise.catch(() => {});
+  assert.deepEqual(classes, ['tt-vt-fallback']);
+  await reveal({ viewTransition: null });
+  assert.deepEqual(classes, ['tt-vt-fallback']);
+});
+
+test('a snapshot seen in the head and at pagereveal is observed only once', async () => {
+  let observed = 0;
+  const active = { get ready() { observed++; return Promise.resolve(); } };
+  const { reveal, classes } = await loadTransitionHandler(active);
+  assert.equal(observed, 1);
+  await reveal({ viewTransition: active });
+  assert.equal(observed, 1);
+  assert.deepEqual(classes, []);
+  await reveal({ viewTransition: { ready: Promise.reject(new DOMException('Resize', 'InvalidStateError')) } });
+  assert.deepEqual(classes, ['tt-vt-fallback']);
+});
+
+test('a cancelled snapshot uses the fallback only for an invalid transition state', async () => {
+  const { reveal, classes } = await loadTransitionHandler();
   await reveal({});
   await reveal({ viewTransition: { ready: Promise.resolve() } });
   assert.deepEqual(classes, []);
