@@ -112,7 +112,12 @@ export function pageStructuredData({ page, locale, title, description }) {
       // Audience pages (20/11) serve the Federal District, like the homepage; the other services, Brazil.
       areaServed: service.serviceArea ? { "@type": "AdministrativeArea", name: service.serviceArea } : AREA_SERVED,
     };
-    if (page === "landingPages") node.offers = { "@type": "Offer", price: service.price, priceCurrency: "BRL", url, availability: "https://schema.org/InStock" };
+    if (page === "landingPages") node.offers = { "@type": "Offer", price: "394.00", priceCurrency: "BRL",
+    description: service.intro,
+    priceSpecification: { "@type": "CompoundPriceSpecification", priceCurrency: "BRL", price: "394.00", priceComponent: [
+      { "@type": "UnitPriceSpecification", name: service.label, price: service.price, priceCurrency: "BRL" },
+      { "@type": "UnitPriceSpecification", name: locale === "en" ? "First month" : "Primeira mensalidade", price: "97.00", priceCurrency: "BRL" },
+    ] }, url, availability: "https://schema.org/InStock" };
     graph.push(node);
     webpage.mainEntity = { "@id": serviceId };
   }

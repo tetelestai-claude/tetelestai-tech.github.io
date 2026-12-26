@@ -20,8 +20,8 @@ export const SERVICE_PAGES = {
     compare: {
       eyebrow: "Site ou landing page?", title: "Escolha pelo que o seu cliente precisa ver",
       options: [
-        { badge: "Várias páginas", title: "Site completo", items: ["Uma página para cada serviço", "Galeria, sobre, perguntas e contato", "Mais chances de aparecer no Google para cada serviço", "Pode crescer com blog, agendamento ou versão em inglês"], price: "Sob orçamento", cta: "Pedir orçamento do site" },
-        { badge: "Uma página", title: "Landing page", items: ["Uma oferta e uma ação", "Pronta em até 2 dias úteis", "Ideal para mandar no WhatsApp e na bio", "Pode virar um site completo depois"], price: "R$ 297 + R$ 97/mês", cta: "Ver a landing page" },
+        { badge: "Várias páginas", title: "Site completo", items: ["Uma página para cada serviço", "Galeria, sobre, perguntas e contato", "Mais chances de aparecer no Google para cada serviço", "Pode crescer com blog ou versão em inglês"], price: "Sob orçamento", cta: "Pedir orçamento do site" },
+        { badge: "Uma página", title: "Landing page", items: ["Uma oferta e uma ação", "Primeira versão em até 2 dias úteis após pagamento e material completo", "Ideal para mandar no WhatsApp e na bio", "Pode virar um site completo depois"], price: "R$ 394 na assinatura. Depois, R$ 97/mês.", cta: "Ver a landing page" },
       ],
     },
     features: {
@@ -32,7 +32,7 @@ export const SERVICE_PAGES = {
         { k: "Celular", title: "Pensado para a tela pequena", text: "Rápido para abrir, fácil de ler e com botões grandes. É no celular que o seu cliente vai ver." },
         { k: "Fotos", title: "Seus trabalhos em destaque", text: "Galeria com fotos e vídeos reais, que mostram o resultado melhor do que qualquer texto." },
         { k: "Contato", title: "WhatsApp com mensagem pronta", text: "O cliente toca no botão e a conversa já começa dizendo de onde ele veio." },
-        { k: "Sob medida", title: "Recursos combinados na proposta", text: "Formulários, agendamento, integrações, versão em inglês e até um app iOS ou Android entram quando fazem sentido para o seu negócio." },
+        { k: "Sob medida", title: "Recursos combinados na proposta", text: "Formulários, integrações e outros recursos dependem de análise técnica e orçamento à parte." },
       ],
     },
     caseStudy: {
@@ -42,8 +42,8 @@ export const SERVICE_PAGES = {
     how: { eyebrow: "Como funciona", title: "Do primeiro contato ao site no ar" },
     faqTitle: { eyebrow: "Dúvidas", title: "Perguntas sobre criação de sites" },
     faqs: [
-      { q: "Quanto custa um site completo?", a: "Depende do número de páginas e dos recursos. O preço sai por escrito depois de uma conversa pelo WhatsApp, junto com o prazo e o que está incluso. Para começar com algo mais simples, a landing page custa R$ 297 de entrada + R$ 97 por mês." },
-      { q: "Quanto tempo leva para o site ficar pronto?", a: "O prazo vem na proposta e conta a partir do envio dos textos e das fotos. Uma landing page fica pronta em até 2 dias úteis." },
+      { q: "Quanto custa um site completo?", a: "Depende do número de páginas e dos recursos. O preço sai por escrito depois de uma conversa pelo WhatsApp, junto com o prazo e o que está incluso. A oferta de R$ 394 na assinatura e R$ 97 por mês a partir do segundo mês vale só para a landing page." },
+      { q: "Quanto tempo leva para o site ficar pronto?", a: "O prazo do site institucional vem na proposta. Para a landing page, você recebe a primeira versão em até 2 dias úteis após a confirmação do pagamento e o recebimento de todo o material. Só publicamos com a sua aprovação." },
       { q: "O site aparece no Google e nos assistentes de IA?", a: "O site sai otimizado para SEO e GEO: títulos, descrições, dados estruturados, mapa do site e textos claros, que o Google e assistentes como ChatGPT, Gemini e Perplexity conseguem entender e citar. A posição nos resultados depende também da concorrência e do conteúdo ao longo do tempo." },
       { q: "Preciso ter textos e fotos prontos?", a: "Ajuda juntar o que você já tem. A proposta deixa combinado o que será usado, o que falta preparar e quem cuida de cada parte." },
       { q: "Domínio, hospedagem e manutenção estão inclusos?", a: "No site completo, domínio e hospedagem são pagos à parte. Na landing page, a mensalidade de R$ 97 inclui hospedagem, SSL, backup, uma atualização por mês, relatório mensal e SEO local básico, e o domínio .com.br fica incluso nos primeiros 12 meses, registrado no nome da empresa. Outras mudanças depois da entrega são combinadas conforme a necessidade." },
@@ -54,16 +54,16 @@ export const SERVICE_PAGES = {
   landingPages: {
     path: "/criacao-de-landing-pages/",
     label: "Criação de landing pages",
-    metaTitle: "Criação de landing page: R$ 297 + R$ 97/mês | Tetelestai",
-    metaDescription: "Landing page sob medida: oferta, SEO e GEO, versão para celular e botão de WhatsApp. R$ 297 de entrada + R$ 97/mês, no ar em até 2 dias úteis.",
-    eyebrow: "Landing page · R$ 297 + R$ 97/mês",
-    heading: "Landing page sob medida: R$ 297 de entrada + R$ 97/mês, no ar em até 2 dias úteis",
-    intro: "Uma página com tudo o que o cliente precisa saber antes de chamar no WhatsApp: o que você faz, como funciona e quanto custa.",
+    metaTitle: "Criação de landing page: R$ 394 na assinatura | Tetelestai",
+    metaDescription: "Landing page sob medida com botão de WhatsApp. R$ 394 na assinatura, incluindo a primeira mensalidade. Depois, R$ 97 por mês.",
+    eyebrow: "Landing page · Uma página",
+    heading: "Landing page sob medida por R$ 394 na assinatura",
+    intro: "R$ 297 pela página e R$ 97 pela primeira mensalidade. Depois, R$ 97 por mês. Receba a primeira versão em até 2 dias úteis após a confirmação do pagamento e o recebimento de todo o material. Só publicamos com a sua aprovação.",
     ctaLabel: "Quero minha landing page",
     secondaryLabel: "Ver um exemplo no ar",
-    waMessage: "Olá! Quero a landing page de R$ 297 + R$ 97/mês.",
+    waMessage: "Olá! Quero a landing page de R$ 394 na assinatura e R$ 97 por mês a partir do segundo mês.",
     price: "297.00",
-    facts: [["Preço", "R$ 297 na contratação + R$ 97/mês desde o 1º mês"], ["Inclui", "1 página com até 5 seções"], ["Oferta e textos", "Sob medida para o seu negócio"], ["SEO e GEO", "Incluso"], ["Celular e WhatsApp", "Incluso"], ["Prazo", "Até 2 dias úteis após os materiais"], ["Mensalidade", "Hospedagem, SSL, backup e 1 atualização/mês"], ["Domínio .com.br", "12 meses inclusos, no seu nome"]],
+    facts: [["Preço", "R$ 394 na assinatura. Depois, R$ 97/mês."], ["Inclui", "1 página com até 5 seções"], ["Oferta e textos", "Sob medida para o seu negócio"], ["SEO e GEO", "Incluso"], ["Celular e WhatsApp", "Incluso"], ["Prazo", "Primeira versão em até 2 dias úteis após pagamento e material completo"], ["Mensalidade", "Hospedagem, SSL, backup e 1 atualização/mês"], ["Domínio .com.br", "12 meses inclusos, no seu nome"]],
     audience: {
       eyebrow: "Para quem é", title: "Para negócios que vendem pela conversa",
       items: [
@@ -95,10 +95,10 @@ export const SERVICE_PAGES = {
       { q: "Preciso fazer anúncio?", a: "Não. Você pode mandar o link no WhatsApp, colocar na bio do Instagram e divulgar onde quiser. Se fizer anúncio, a página recebe esse visitante." },
       { q: "O que está incluso na entrada e na mensalidade?", a: "Uma página com até 5 seções, com oferta e textos pensados para o seu negócio, otimizada para SEO e GEO, com versão para celular, botão de WhatsApp e uma rodada de ajustes. Depois, a mensalidade de R$ 97 inclui hospedagem, SSL, backup, uma atualização por mês, relatório mensal e SEO local básico, e o domínio .com.br fica incluso nos primeiros 12 meses, registrado no nome da empresa." },
       { q: "O que é GEO?", a: "É preparar a página para ser entendida e citada por assistentes de IA, como ChatGPT, Gemini e Perplexity: informações objetivas, perguntas respondidas na própria página e dados estruturados. Funciona junto com o SEO do Google." },
-      { q: "Formulários e integrações estão inclusos?", a: "Dependem do escopo. Se você precisar coletar dados ou integrar com outro sistema, isso entra na proposta com o preço combinado." },
+      { q: "Formulários e integrações estão inclusos?", a: "O botão abre a conversa no WhatsApp. Automação das respostas, formulários e integrações dependem de análise técnica e orçamento à parte." },
       { q: "O que eu mando para pedir a proposta?", a: "O que você vende, para quem, de onde vêm os visitantes, o que eles devem fazer na página e se você já tem domínio ou hospedagem." },
-      { q: "Como funciona o pagamento?", a: "Na assinatura, você paga R$ 297 (site) + R$ 97 (primeira mensalidade) = R$ 394. Depois, são R$ 97 por mês." },
-      { q: "Posso cancelar a mensalidade quando quiser?", a: "Sim. Não há prazo mínimo nem multa: basta avisar com 30 dias de antecedência, e a página fica no ar até o fim do mês pago. Os arquivos do site são da Tetelestai desde o início; se você cancelar, pode comprá-los por 6 mensalidades (R$ 582). O domínio, que já está registrado no nome da empresa, continua com você." },
+      { q: "Como funciona o pagamento?", a: "Na assinatura, R$ 297 (site) + R$ 97 (primeira mensalidade) = R$ 394. Depois, R$ 97 por mês." },
+      { q: "Posso cancelar a mensalidade quando quiser?", a: "Sim. Sem prazo mínimo ou multa, com aviso de 30 dias. Se uma mensalidade vencer durante o aviso, ela será cobrada por inteiro. A página fica no ar até o fim do último mês pago. O domínio continua seu. Os arquivos do site são da Tetelestai desde o início. Você pode comprá-los em até 60 dias após o encerramento por seis mensalidades vigentes, hoje R$ 582." },
     ],
     final: { title: "Quer a sua landing page?", text: "Mande uma mensagem contando o que você vende. A proposta vem com preço e prazo." },
   },

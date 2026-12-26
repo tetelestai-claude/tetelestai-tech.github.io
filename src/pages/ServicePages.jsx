@@ -1,4 +1,4 @@
-import { HOME, HOW_STEPS, LANDING_RECEIPT, UI } from "../home-content.mjs";
+import { HOME, HOW_STEPS, SITE_STEPS, LANDING_RECEIPT, UI } from "../home-content.mjs";
 import { portfolioFor, servicesFor } from "../localized-content.mjs";
 import { PageShell, pathFor } from "../Layout.jsx";
 import {
@@ -85,7 +85,7 @@ export function SitesPage({ locale }) {
       <section className="section light" aria-labelledby="how-title">
         <div className="wrap">
           <SectionHead eyebrow={service.how.eyebrow} title={service.how.title} id="how-title" />
-          <Steps items={HOW_STEPS[locale]} />
+          <Steps items={SITE_STEPS[locale]} />
         </div>
       </section>
 

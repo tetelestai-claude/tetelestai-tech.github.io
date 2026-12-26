@@ -52,8 +52,10 @@ test('the homepage opens with one request: the free diagnosis through WhatsApp, 
       // notary office is one button away. The opening must not read as "only notarial records" again.
       const switches = [...hero.matchAll(/<button type="button" aria-pressed="(true|false)">([^<]+)<\/button>/g)].map(match => [match[2], match[1]]);
       assert.deepEqual(switches, path === '/' ? [['Escritório', 'true'], ['Cartório', 'false']] : [['Law firm', 'true'], ['Notary office', 'false']], `${path}: the two examples, law firm first`);
-      assert.ok(text(hero).includes(path === '/' ? 'Vocês atendem esse tipo de caso?' : 'Do you handle this kind of case?'), `${path}: the law firm message`);
-      assert.ok(text(hero).includes(path === '/' ? 'Advogado responsável' : 'Lawyer in charge'), `${path}: the law firm example hands off to the lawyer`);
+      assert.ok(text(hero).includes(path === '/' ? 'Queria um retorno do escritório pela manhã.' : 'like a call back in the morning.'), `${path}: the law firm message`);
+      assert.ok(text(hero).includes(path === '/' ? 'Equipe do escritório' : 'Office team'), `${path}: the law firm team handles the request`);
+      assert.ok(text(hero).includes(path === '/' ? 'Preferência de retorno' : 'Preferred callback time'), `${path}: callback preference label`);
+      assert.ok(text(hero).includes(path === '/' ? 'Manhã, a confirmar' : 'Morning, to be confirmed'), `${path}: no booking confirmation`);
       assert.ok(!/ata notarial|notarial record/i.test(text(hero)), `${path}: no notarial record in the opening`);
       assert.ok(!/data-reveal/.test(hero), `${path}: the title and the button never wait for the reveal`);
       // Every WhatsApp entry point of the page carries the diagnosis message and the confirmed number.
@@ -151,7 +153,11 @@ test('header, menu and footer: anchors and diagnosis button on the home, quote r
     assert.ok(render('/en/').match(/<header[\s\S]*?<\/header>/)[0].includes('Request a diagnosis'));
     // Other pages keep the quote rule; the landing page keeps its own button.
     assert.ok(render('/criacao-de-sites/').match(/<header[\s\S]*?<\/header>/)[0].includes('Pedir orçamento'));
-    assert.ok(render('/criacao-de-landing-pages/').match(/<header[\s\S]*?<\/header>/)[0].includes('Landing page R$'));
+    for (const [route, label] of [['/criacao-de-landing-pages/', 'R$ 394 na assinatura'], ['/en/landing-pages/', 'R$ 394 at signing']]) {
+      const landingHeader = render(route).match(/<header[\s\S]*?<\/header>/)[0];
+      assert.ok(landingHeader.includes(label));
+      assert.doesNotMatch(landingHeader, /297\s*\+/);
+    }
     assert.ok(!render('/criacao-de-sites/').match(/<header[\s\S]*?<\/header>/)[0].includes('Diagnóstico'));
     for (const [path, descriptor, tagline] of [['/', 'IA e automação · advocacia e cartórios', 'Tecnologia com propósito.'], ['/en/', 'AI and automation · law firms and notary offices', 'Technology with purpose.'], ['/criacao-de-sites/', 'IA e automação · advocacia e cartórios', 'Tecnologia com propósito.'], ['/privacidade/', 'IA e automação · advocacia e cartórios', 'Tecnologia com propósito.']]) {
       const footer = render(path).match(/<footer[\s\S]*?<\/footer>/)[0];
@@ -216,8 +222,8 @@ test('the removed pages are static noindex redirect pages to the home of the sam
   }
   const sitemap = await read('public/sitemap.xml');
   for (const gone of ['carreira-internacional', 'capacitacao-em-ia', 'international-career', 'ai-training', 'experimento']) assert.ok(!sitemap.includes(gone), gone);
-  assert.match(sitemap, /<loc>https:\/\/tetelestai\.tech\/<\/loc><lastmod>2026-12-15<\/lastmod>/);
-  assert.match(sitemap, /<loc>https:\/\/tetelestai\.tech\/en\/<\/loc><lastmod>2026-12-15<\/lastmod>/);
+  assert.match(sitemap, /<loc>https:\/\/tetelestai\.tech\/<\/loc><lastmod>2026-12-26<\/lastmod>/);
+  assert.match(sitemap, /<loc>https:\/\/tetelestai\.tech\/en\/<\/loc><lastmod>2026-12-26<\/lastmod>/);
   const llms = await read('public/llms.txt');
   assert.doesNotMatch(llms, /Carlos|Viegas|Gabriela|Banco do Brasil|linkedin|carreira|career|international-career|capacitacao|ai-training|mentor|IA na Prática/i);
   for (const fact of ['Federal District', 'R$ 2,500', 'R$ 500', 'Provimento 205/2021', 'free diagnosis', '14 years of technical leadership in banking']) assert.ok(llms.includes(fact), fact);
@@ -235,6 +241,8 @@ test('the landing page keeps its price, exit rule and cancellation row, in both 
       const receipt = html.match(/<div class="receipt">[\s\S]*?<p class="receipt__note">/)?.[0] ?? '';
       assert.ok(receipt.includes(`<span>${want.row}</span>`), `${path}: cancellation row on the price note`);
       assert.ok(receipt.includes('R$ 297') || receipt.includes('R$ 297'), `${path}: R$ 297 on the landing page`);
+    assert.match(receipt, /R\$[\s\u00a0]394/, `${path}: full amount at signing`);
+    assert.match(receipt, /R\$[\s\u00a0]97/, `${path}: first monthly fee`);
       const faq = html.match(/<section class="faq-section[\s\S]*?<\/section>/)?.[0] ?? '';
       assert.ok(faq.includes(`<summary>${want.question}</summary>`), `${path}: cancellation question`);
       assert.match(faq, want.notice, `${path}: notice period in the answer`);
